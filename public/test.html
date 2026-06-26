@@ -1,0 +1,1144 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Food Ordering System</title>
+  <link href="https://fonts.googleapis.com/css2?family=Anton&family=Barlow+Condensed:wght@400;600;700&family=Barlow:wght@400;500;600&display=swap" rel="stylesheet"/>
+  <style>
+    /* ── VARIABLES ── */
+    :root {
+      --red:        #E4002B;
+      --red-dark:   #B5001F;
+      --red-light:  #FF1A3C;
+      --cream:      #FFF8F0;
+      --cream-2:    #FFEFD8;
+      --cream-3:    #FFE0B2;
+      --brown:      #3E1C00;
+      --brown-2:    #5C2D00;
+      --gold:       #F5A623;
+      --white:      #FFFFFF;
+      --gray:       #F4F4F4;
+      --gray-2:     #E8E8E8;
+      --gray-3:     #BBBBBB;
+      --text:       #1A1A1A;
+      --text-2:     #555555;
+      --radius:     10px;
+      --radius-lg:  16px;
+      --shadow-sm:  0 2px 8px rgba(0,0,0,0.10);
+      --shadow:     0 6px 24px rgba(0,0,0,0.13);
+      --shadow-lg:  0 16px 48px rgba(0,0,0,0.18);
+      --transition: 0.2s cubic-bezier(.4,0,.2,1);
+    }
+
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+    html { scroll-behavior: smooth; }
+
+    body {
+      background: var(--cream);
+      color: var(--text);
+      font-family: 'Barlow', sans-serif;
+      min-height: 100vh;
+    }
+
+    /* ── NAVBAR ── */
+    .navbar {
+      background: var(--red);
+      position: sticky;
+      top: 0;
+      z-index: 200;
+      box-shadow: 0 3px 16px rgba(228,0,43,0.35);
+    }
+
+    .nav-inner {
+      max-width: 1280px;
+      margin: 0 auto;
+      padding: 0 1.5rem;
+      height: 68px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+
+    .nav-brand {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      text-decoration: none;
+    }
+
+    .nav-bucket {
+      width: 46px;
+      height: 46px;
+      background: var(--white);
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 22px;
+      box-shadow: 0 2px 8px rgba(0,0,0,0.18);
+      flex-shrink: 0;
+    }
+
+    .nav-name {
+      font-family: 'Anton', sans-serif;
+      font-size: 1.7rem;
+      letter-spacing: 0.06em;
+      color: var(--white);
+      line-height: 1;
+    }
+
+    .nav-name sup {
+      font-size: 0.6rem;
+      vertical-align: super;
+      letter-spacing: 0;
+    }
+
+    .nav-tagline {
+      font-family: 'Barlow Condensed', sans-serif;
+      font-weight: 600;
+      font-size: 0.7rem;
+      letter-spacing: 0.2em;
+      text-transform: uppercase;
+      color: rgba(255,255,255,0.7);
+    }
+
+    .nav-right {
+      display: flex;
+      align-items: center;
+      gap: 1rem;
+    }
+
+    .nav-pill {
+      background: rgba(255,255,255,0.15);
+      border: 1px solid rgba(255,255,255,0.3);
+      color: var(--white);
+      font-family: 'Barlow Condensed', sans-serif;
+      font-weight: 600;
+      font-size: 0.75rem;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      padding: 6px 14px;
+      border-radius: 20px;
+    }
+
+    /* ── HERO ── */
+    .hero {
+      background: var(--red);
+      position: relative;
+      overflow: hidden;
+      padding: 3.5rem 1.5rem 4rem;
+      text-align: center;
+    }
+
+    /* diagonal stripe pattern */
+    .hero::before {
+      content: '';
+      position: absolute;
+      inset: 0;
+      background-image: repeating-linear-gradient(
+        -55deg,
+        transparent,
+        transparent 22px,
+        rgba(255,255,255,0.04) 22px,
+        rgba(255,255,255,0.04) 44px
+      );
+      pointer-events: none;
+    }
+
+    /* big decorative circle */
+    .hero::after {
+      content: '';
+      position: absolute;
+      width: 600px;
+      height: 600px;
+      border-radius: 50%;
+      border: 80px solid rgba(255,255,255,0.05);
+      top: -200px;
+      right: -150px;
+      pointer-events: none;
+    }
+
+    .hero-inner {
+      position: relative;
+      z-index: 1;
+      max-width: 700px;
+      margin: 0 auto;
+    }
+
+    .hero-eyebrow {
+      display: inline-block;
+      background: var(--white);
+      color: var(--red);
+      font-family: 'Barlow Condensed', sans-serif;
+      font-weight: 700;
+      font-size: 0.72rem;
+      letter-spacing: 0.22em;
+      text-transform: uppercase;
+      padding: 5px 16px;
+      border-radius: 20px;
+      margin-bottom: 1.2rem;
+    }
+
+    .hero-title {
+      font-family: 'Anton', sans-serif;
+      font-size: clamp(2.8rem, 7vw, 5rem);
+      line-height: 0.95;
+      color: var(--white);
+      letter-spacing: 0.02em;
+      margin-bottom: 1rem;
+    }
+
+    .hero-title .line2 {
+      color: var(--gold);
+      display: block;
+    }
+
+    .hero-sub {
+      font-family: 'Barlow Condensed', sans-serif;
+      font-size: 1.05rem;
+      font-weight: 400;
+      color: rgba(255,255,255,0.78);
+      letter-spacing: 0.05em;
+      margin-bottom: 2.2rem;
+    }
+
+    .hero-stats {
+      display: inline-flex;
+      background: rgba(0,0,0,0.18);
+      border: 1px solid rgba(255,255,255,0.15);
+      border-radius: 14px;
+      overflow: hidden;
+    }
+
+    .stat-item {
+      padding: 0.9rem 2rem;
+      text-align: center;
+      border-right: 1px solid rgba(255,255,255,0.1);
+    }
+
+    .stat-item:last-child { border-right: none; }
+
+    .stat-num {
+      font-family: 'Anton', sans-serif;
+      font-size: 1.7rem;
+      color: var(--white);
+      display: block;
+      line-height: 1;
+    }
+
+    .stat-label {
+      font-family: 'Barlow Condensed', sans-serif;
+      font-size: 0.65rem;
+      font-weight: 600;
+      letter-spacing: 0.15em;
+      text-transform: uppercase;
+      color: rgba(255,255,255,0.55);
+      margin-top: 3px;
+    }
+
+    /* ── WAVE DIVIDER ── */
+    .wave {
+      display: block;
+      width: 100%;
+      height: 48px;
+      background: var(--red);
+      clip-path: ellipse(55% 100% at 50% 0%);
+      margin-bottom: -2px;
+    }
+
+    /* ── MAIN LAYOUT ── */
+    .main {
+      max-width: 1280px;
+      margin: 0 auto;
+      padding: 2.5rem 1.5rem 5rem;
+      display: grid;
+      grid-template-columns: 380px 1fr;
+      gap: 2rem;
+      align-items: start;
+    }
+
+    @media (max-width: 900px) {
+      .main { grid-template-columns: 1fr; }
+    }
+
+    /* ── FORM PANEL ── */
+    .form-panel {
+      background: var(--white);
+      border-radius: var(--radius-lg);
+      box-shadow: var(--shadow);
+      overflow: hidden;
+      position: sticky;
+      top: 84px;
+      border: 2px solid var(--gray-2);
+    }
+
+    .form-header {
+      background: var(--red);
+      padding: 1.1rem 1.4rem;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+
+    .form-header-title {
+      font-family: 'Anton', sans-serif;
+      font-size: 1.1rem;
+      letter-spacing: 0.06em;
+      color: var(--white);
+    }
+
+    .mode-tag {
+      font-family: 'Barlow Condensed', sans-serif;
+      font-weight: 700;
+      font-size: 0.7rem;
+      letter-spacing: 0.15em;
+      text-transform: uppercase;
+      padding: 4px 12px;
+      border-radius: 20px;
+      transition: var(--transition);
+    }
+
+    .mode-tag.add  { background: rgba(255,255,255,0.18); color: var(--white); }
+    .mode-tag.edit { background: var(--gold); color: var(--brown); }
+
+    .form-body {
+      padding: 1.4rem;
+      display: flex;
+      flex-direction: column;
+      gap: 1rem;
+    }
+
+    /* fields */
+    .field { display: flex; flex-direction: column; gap: 5px; }
+
+    .field label {
+      font-family: 'Barlow Condensed', sans-serif;
+      font-weight: 700;
+      font-size: 0.72rem;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      color: var(--brown-2);
+    }
+
+    .field label .req { color: var(--red); }
+
+    .field input,
+    .field textarea {
+      background: var(--gray);
+      border: 1.5px solid var(--gray-2);
+      border-radius: var(--radius);
+      padding: 0.62rem 0.9rem;
+      font-family: 'Barlow', sans-serif;
+      font-size: 0.95rem;
+      color: var(--text);
+      width: 100%;
+      outline: none;
+      transition: var(--transition);
+      resize: none;
+    }
+
+    .field input:focus,
+    .field textarea:focus {
+      border-color: var(--red);
+      background: var(--white);
+      box-shadow: 0 0 0 3px rgba(228,0,43,0.1);
+    }
+
+    .field input.error,
+    .field textarea.error {
+      border-color: var(--red);
+      background: #fff5f5;
+    }
+
+    .field-error {
+      font-size: 0.73rem;
+      color: var(--red);
+      font-family: 'Barlow Condensed', sans-serif;
+      font-weight: 600;
+      display: none;
+    }
+
+    .field-error.show { display: block; }
+
+    .row2 { display: grid; grid-template-columns: 1fr 1fr; gap: 0.75rem; }
+
+    /* image preview */
+    .img-preview {
+      height: 90px;
+      background: var(--gray);
+      border: 1.5px dashed var(--gray-3);
+      border-radius: var(--radius);
+      overflow: hidden;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      transition: var(--transition);
+    }
+
+    .img-preview img { width: 100%; height: 100%; object-fit: cover; }
+
+    .img-preview .no-img {
+      font-family: 'Barlow Condensed', sans-serif;
+      font-size: 0.78rem;
+      color: var(--gray-3);
+      text-align: center;
+    }
+
+    /* ── BUTTONS ── */
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      padding: 0.72rem 1.4rem;
+      border-radius: var(--radius);
+      font-family: 'Barlow Condensed', sans-serif;
+      font-weight: 700;
+      font-size: 0.88rem;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      cursor: pointer;
+      border: none;
+      transition: var(--transition);
+      position: relative;
+      overflow: hidden;
+    }
+
+    .btn:active { transform: scale(0.97); }
+    .btn:disabled { opacity: 0.55; cursor: not-allowed; transform: none; }
+
+    .btn-red {
+      background: var(--red);
+      color: var(--white);
+      box-shadow: 0 4px 14px rgba(228,0,43,0.3);
+    }
+
+    .btn-red:hover { background: var(--red-dark); box-shadow: 0 6px 20px rgba(228,0,43,0.4); }
+
+    .btn-outline {
+      background: transparent;
+      color: var(--red);
+      border: 2px solid var(--red);
+    }
+
+    .btn-outline:hover { background: var(--red); color: var(--white); }
+
+    .btn-full { width: 100%; }
+
+    /* small icon buttons on cards */
+    .btn-sm {
+      width: 36px;
+      height: 36px;
+      border-radius: 8px;
+      border: none;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 15px;
+      transition: var(--transition);
+      flex-shrink: 0;
+    }
+
+    .btn-sm:active { transform: scale(0.92); }
+
+    .btn-edit-sm {
+      background: #FFF3CD;
+      color: #856404;
+      border: 1.5px solid #FFDEA0;
+    }
+
+    .btn-edit-sm:hover { background: var(--gold); color: var(--brown); }
+
+    .btn-del-sm {
+      background: #FFEBEE;
+      color: var(--red);
+      border: 1.5px solid #FFCDD2;
+    }
+
+    .btn-del-sm:hover { background: var(--red); color: var(--white); }
+
+    .form-actions { display: flex; flex-direction: column; gap: 0.6rem; }
+
+    /* ── LIST PANEL ── */
+    .list-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      margin-bottom: 1.3rem;
+      flex-wrap: wrap;
+      gap: 0.75rem;
+    }
+
+    .list-title {
+      font-family: 'Anton', sans-serif;
+      font-size: 1.6rem;
+      letter-spacing: 0.04em;
+      color: var(--brown);
+    }
+
+    .list-title span { color: var(--red); }
+
+    .item-count {
+      background: var(--red);
+      color: var(--white);
+      font-family: 'Barlow Condensed', sans-serif;
+      font-weight: 700;
+      font-size: 0.75rem;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      padding: 5px 14px;
+      border-radius: 20px;
+    }
+
+    /* ── FOOD GRID ── */
+    .food-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(230px, 1fr));
+      gap: 1.1rem;
+    }
+
+    /* skeleton */
+    .skel {
+      background: var(--white);
+      border-radius: var(--radius-lg);
+      overflow: hidden;
+      animation: shimmer 1.4s ease-in-out infinite;
+      border: 1.5px solid var(--gray-2);
+    }
+
+    .skel-img  { height: 155px; background: var(--gray-2); }
+    .skel-body { padding: 1rem; display: flex; flex-direction: column; gap: 9px; }
+    .skel-line { height: 11px; background: var(--gray-2); border-radius: 4px; }
+    .skel-line.s { width: 55%; }
+    .skel-line.xs { width: 35%; }
+
+    @keyframes shimmer {
+      0%,100% { opacity: 1; }
+      50% { opacity: 0.5; }
+    }
+
+    /* food card */
+    .food-card {
+      background: var(--white);
+      border-radius: var(--radius-lg);
+      border: 1.5px solid var(--gray-2);
+      overflow: hidden;
+      transition: var(--transition);
+      display: flex;
+      flex-direction: column;
+      animation: popIn 0.3s ease both;
+    }
+
+    @keyframes popIn {
+      from { opacity: 0; transform: translateY(12px) scale(0.97); }
+      to   { opacity: 1; transform: translateY(0) scale(1); }
+    }
+
+    .food-card:hover {
+      border-color: var(--red);
+      transform: translateY(-4px);
+      box-shadow: var(--shadow-lg);
+    }
+
+    .card-img-wrap { position: relative; overflow: hidden; }
+
+    .card-img {
+      width: 100%;
+      height: 155px;
+      object-fit: cover;
+      display: block;
+      transition: transform 0.4s ease;
+    }
+
+    .food-card:hover .card-img { transform: scale(1.06); }
+
+    .card-placeholder {
+      width: 100%;
+      height: 155px;
+      background: linear-gradient(135deg, var(--cream-2), var(--cream-3));
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 3rem;
+    }
+
+    .card-cat-badge {
+      position: absolute;
+      top: 10px;
+      left: 10px;
+      background: var(--red);
+      color: var(--white);
+      font-family: 'Barlow Condensed', sans-serif;
+      font-weight: 700;
+      font-size: 0.65rem;
+      letter-spacing: 0.15em;
+      text-transform: uppercase;
+      padding: 3px 10px;
+      border-radius: 20px;
+    }
+
+    .card-body {
+      padding: 1rem 1.1rem 1.1rem;
+      flex: 1;
+      display: flex;
+      flex-direction: column;
+    }
+
+    .card-name {
+      font-family: 'Barlow Condensed', sans-serif;
+      font-weight: 700;
+      font-size: 1.1rem;
+      color: var(--brown);
+      margin-bottom: 4px;
+      line-height: 1.2;
+      letter-spacing: 0.02em;
+    }
+
+    .card-desc {
+      font-size: 0.8rem;
+      color: var(--text-2);
+      line-height: 1.5;
+      flex: 1;
+      margin-bottom: 0.85rem;
+      display: -webkit-box;
+      -webkit-line-clamp: 2;
+      -webkit-box-orient: vertical;
+      overflow: hidden;
+    }
+
+    .card-footer {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 0.5rem;
+      border-top: 1.5px solid var(--gray-2);
+      padding-top: 0.75rem;
+    }
+
+    .card-price {
+      font-family: 'Anton', sans-serif;
+      font-size: 1.25rem;
+      color: var(--red);
+      letter-spacing: 0.03em;
+    }
+
+    .card-actions { display: flex; gap: 0.4rem; }
+
+    /* ── EMPTY STATE ── */
+    .empty {
+      grid-column: 1/-1;
+      text-align: center;
+      padding: 4rem 2rem;
+      color: var(--gray-3);
+    }
+
+    .empty-icon { font-size: 3.5rem; margin-bottom: 0.8rem; }
+
+    .empty p {
+      font-family: 'Barlow Condensed', sans-serif;
+      font-size: 1rem;
+      letter-spacing: 0.08em;
+      color: var(--gray-3);
+    }
+
+    /* ── TOAST ── */
+    .toasts {
+      position: fixed;
+      bottom: 1.5rem;
+      right: 1.5rem;
+      z-index: 999;
+      display: flex;
+      flex-direction: column;
+      gap: 0.5rem;
+      pointer-events: none;
+    }
+
+    .toast {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      padding: 0.8rem 1.1rem;
+      border-radius: var(--radius);
+      font-family: 'Barlow Condensed', sans-serif;
+      font-weight: 600;
+      font-size: 0.88rem;
+      letter-spacing: 0.05em;
+      max-width: 310px;
+      pointer-events: auto;
+      box-shadow: var(--shadow);
+      animation: toastIn 0.25s ease;
+      border-left: 4px solid;
+    }
+
+    @keyframes toastIn  { from { opacity:0; transform: translateX(24px); } to { opacity:1; transform: translateX(0); } }
+    @keyframes toastOut { from { opacity:1; transform: translateX(0); }    to { opacity:0; transform: translateX(24px); } }
+
+    .toast.success { background: #fff; border-color: #4caf6e; color: #2e7d4f; }
+    .toast.error   { background: #fff; border-color: var(--red); color: var(--red); }
+    .toast.info    { background: #fff; border-color: var(--gold); color: #7a5200; }
+
+    .toast-icon { font-size: 1.1rem; flex-shrink: 0; }
+
+    /* ── CONFIRM DIALOG ── */
+    .overlay {
+      position: fixed;
+      inset: 0;
+      background: rgba(0,0,0,0.5);
+      z-index: 300;
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: 1rem;
+      backdrop-filter: blur(3px);
+    }
+
+    .overlay.open { display: flex; }
+
+    .dialog {
+      background: var(--white);
+      border-radius: var(--radius-lg);
+      padding: 2rem;
+      max-width: 360px;
+      width: 100%;
+      box-shadow: var(--shadow-lg);
+      animation: popIn 0.22s ease;
+    }
+
+    .dialog-icon {
+      width: 52px;
+      height: 52px;
+      background: #FFEBEE;
+      border-radius: 12px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 22px;
+      margin-bottom: 1rem;
+    }
+
+    .dialog h3 {
+      font-family: 'Anton', sans-serif;
+      font-size: 1.2rem;
+      letter-spacing: 0.04em;
+      color: var(--brown);
+      margin-bottom: 0.4rem;
+    }
+
+    .dialog p {
+      font-size: 0.88rem;
+      color: var(--text-2);
+      line-height: 1.5;
+      margin-bottom: 1.5rem;
+    }
+
+    .dialog-btns { display: flex; gap: 0.7rem; justify-content: flex-end; }
+
+    /* ── RESPONSIVE ── */
+    @media (max-width: 600px) {
+      .hero { padding: 2.5rem 1rem 3rem; }
+      .hero-stats { flex-direction: column; border-radius: 14px; }
+      .stat-item { border-right: none; border-bottom: 1px solid rgba(255,255,255,0.1); }
+      .stat-item:last-child { border-bottom: none; }
+      .nav-tagline, .nav-pill { display: none; }
+      .food-grid { grid-template-columns: 1fr 1fr; }
+      .toasts { left: 1rem; right: 1rem; }
+      .toast { max-width: 100%; }
+    }
+
+    @media (max-width: 420px) {
+      .food-grid { grid-template-columns: 1fr; }
+    }
+
+    ::-webkit-scrollbar { width: 6px; }
+    ::-webkit-scrollbar-track { background: var(--gray); }
+    ::-webkit-scrollbar-thumb { background: var(--gray-3); border-radius: 3px; }
+  </style>
+</head>
+<body>
+
+<!-- NAVBAR -->
+<nav class="navbar">
+  <div class="nav-inner">
+    <a href="#" class="nav-brand">
+      <div class="nav-bucket">🍗</div>
+      <div>
+        <div class="nav-name">OrderIT<sup>®</sup></div>
+        <div class="nav-tagline">It's Finger Lickin' Good</div>
+      </div>
+    </a>
+    <div class="nav-right">
+      <span class="nav-pill">Menu Manager</span>
+    </div>
+  </div>
+</nav>
+
+<!-- HERO -->
+<section class="hero">
+  <div class="hero-inner">
+    <span class="hero-eyebrow">🔥 Restaurant Management Panel</span>
+    <h1 class="hero-title">
+      OUR SECRET<br>
+      <span class="line2">MENU SYSTEM</span>
+    </h1>
+    <p class="hero-sub">Add, update & manage your finger lickin' good menu items</p>
+    <div class="hero-stats">
+      <div class="stat-item">
+        <span class="stat-num" id="stat-total">0</span>
+        <span class="stat-label">Menu Items</span>
+      </div>
+      <div class="stat-item">
+        <span class="stat-num" id="stat-cats">—</span>
+        <span class="stat-label">Categories</span>
+      </div>
+      <div class="stat-item">
+        <span class="stat-num" id="stat-avg">—</span>
+        <span class="stat-label">Avg. Price</span>
+      </div>
+    </div>
+  </div>
+</section>
+<div class="wave"></div>
+
+<!-- MAIN -->
+<main class="main">
+
+  <!-- FORM -->
+  <aside class="form-panel">
+    <div class="form-header">
+      <span class="form-header-title">MENU ENTRY</span>
+      <span class="mode-tag add" id="modeBadge">+ NEW ITEM</span>
+    </div>
+    <div class="form-body">
+      <input type="hidden" id="editId"/>
+
+      <div class="field">
+        <label>Item Name <span class="req">*</span></label>
+        <input type="text" id="foodName" placeholder="e.g. Zinger Burger"/>
+        <span class="field-error" id="err-name">⚠ Name is required.</span>
+      </div>
+
+      <div class="row2">
+        <div class="field">
+          <label>Category</label>
+          <input type="text" id="foodCategory" placeholder="e.g. Burgers"/>
+        </div>
+        <div class="field">
+          <label>Price (Rs.) <span class="req">*</span></label>
+          <input type="number" id="foodPrice" placeholder="0.00" min="0" step="0.01"/>
+          <span class="field-error" id="err-price">⚠ Enter valid price.</span>
+        </div>
+      </div>
+
+      <div class="field">
+        <label>Description</label>
+        <textarea id="foodDesc" rows="3" placeholder="Describe this delicious item..."></textarea>
+      </div>
+
+      <div class="field">
+        <label>Image URL <span style="color:var(--gray-3);font-weight:400;">(optional)</span></label>
+        <input type="url" id="foodImage" placeholder="https://example.com/image.jpg"/>
+      </div>
+
+      <div class="img-preview" id="imgPreview">
+        <div class="no-img">📷 No image yet</div>
+      </div>
+
+      <div class="form-actions">
+        <button class="btn btn-red btn-full" id="submitBtn" onclick="submitForm()">
+          <span id="submitLabel">+ Add to Menu</span>
+        </button>
+        <button class="btn btn-outline btn-full" id="cancelBtn" style="display:none;" onclick="resetForm()">
+          ✕ Cancel Edit
+        </button>
+      </div>
+    </div>
+  </aside>
+
+  <!-- FOOD LIST -->
+  <section>
+    <div class="list-header">
+      <h2 class="list-title">OUR <span>MENU</span></h2>
+      <span class="item-count" id="listCount">Loading…</span>
+    </div>
+    <div class="food-grid" id="foodGrid">
+      <div class="skel"><div class="skel-img"></div><div class="skel-body"><div class="skel-line"></div><div class="skel-line s"></div><div class="skel-line xs"></div></div></div>
+      <div class="skel"><div class="skel-img"></div><div class="skel-body"><div class="skel-line"></div><div class="skel-line s"></div><div class="skel-line xs"></div></div></div>
+      <div class="skel"><div class="skel-img"></div><div class="skel-body"><div class="skel-line"></div><div class="skel-line s"></div><div class="skel-line xs"></div></div></div>
+    </div>
+  </section>
+</main>
+
+<!-- DELETE DIALOG -->
+<div class="overlay" id="delOverlay">
+  <div class="dialog">
+    <div class="dialog-icon">🗑️</div>
+    <h3>REMOVE ITEM?</h3>
+    <p>You're about to permanently remove <strong id="delName"></strong> from the menu. This cannot be undone.</p>
+    <div class="dialog-btns">
+      <button class="btn btn-outline" onclick="closeDialog()">Cancel</button>
+      <button class="btn btn-red" id="confirmDel">Delete</button>
+    </div>
+  </div>
+</div>
+
+<!-- TOASTS -->
+<div class="toasts" id="toastWrap"></div>
+
+<script>
+  const API = 'http://127.0.0.1:8000/api/foods';
+  let foods = [];
+
+  // ── INIT ──
+  document.addEventListener('DOMContentLoaded', () => {
+    loadFoods();
+    document.getElementById('foodImage').addEventListener('input', e => previewImg(e.target.value.trim()));
+  });
+
+  document.getElementById('delOverlay').addEventListener('click', e => {
+    if (e.target === document.getElementById('delOverlay')) closeDialog();
+  });
+
+  // ── LOAD ──
+  async function loadFoods() {
+    try {
+      const res = await fetch(API);
+      if (!res.ok) throw new Error('Server error ' + res.status);
+      const data = await res.json();
+      foods = Array.isArray(data) ? data : (data.data || []);
+      render();
+      updateStats();
+    } catch (err) {
+      document.getElementById('foodGrid').innerHTML =
+        `<div class="empty"><div class="empty-icon">⚠️</div><p>Could not load menu.<br>${err.message}</p></div>`;
+      document.getElementById('listCount').textContent = 'Error';
+      toast('Failed to connect to server.', 'error');
+    }
+  }
+
+  // ── RENDER ──
+  function render() {
+    const grid = document.getElementById('foodGrid');
+    const count = document.getElementById('listCount');
+
+    count.textContent = foods.length === 0 ? 'No items' : `${foods.length} Item${foods.length !== 1 ? 's' : ''}`;
+
+    if (!foods.length) {
+      grid.innerHTML = `<div class="empty"><div class="empty-icon">🍗</div><p>Menu is empty.<br>Add your first item!</p></div>`;
+      return;
+    }
+
+    grid.innerHTML = foods.map((f, i) => {
+      const name  = esc(f.name || 'Unnamed');
+      const cat   = esc(f.category || '');
+      const desc  = esc(f.description || '');
+      const price = f.price != null ? `Rs. ${parseFloat(f.price).toFixed(2)}` : '—';
+      const img   = f.image ? esc(f.image) : '';
+
+      const imgHtml = img
+        ? `<div class="card-img-wrap">
+             <img class="card-img" src="${img}" alt="${name}" onerror="this.parentElement.innerHTML='<div class=card-placeholder>🍗</div>'"/>
+             ${cat ? `<span class="card-cat-badge">${cat}</span>` : ''}
+           </div>`
+        : `<div class="card-img-wrap">
+             <div class="card-placeholder">🍗</div>
+             ${cat ? `<span class="card-cat-badge">${cat}</span>` : ''}
+           </div>`;
+
+      return `
+        <div class="food-card" style="animation-delay:${i*0.05}s">
+          ${imgHtml}
+          <div class="card-body">
+            <div class="card-name">${name}</div>
+            <div class="card-desc">${desc || '<span style="opacity:.4;font-style:italic;">No description.</span>'}</div>
+            <div class="card-footer">
+              <div class="card-price">${price}</div>
+              <div class="card-actions">
+                <button class="btn-sm btn-edit-sm" title="Edit" onclick="editFood(${f.id})">✏️</button>
+                <button class="btn-sm btn-del-sm"  title="Delete" onclick="openDialog(${f.id},'${name.replace(/'/g,"\\'")}')">🗑️</button>
+              </div>
+            </div>
+          </div>
+        </div>`;
+    }).join('');
+  }
+
+  // ── STATS ──
+  function updateStats() {
+    document.getElementById('stat-total').textContent = foods.length;
+    const cats = new Set(foods.map(f => f.category).filter(Boolean));
+    document.getElementById('stat-cats').textContent = cats.size || '—';
+    const prices = foods.map(f => parseFloat(f.price)).filter(n => !isNaN(n));
+    document.getElementById('stat-avg').textContent =
+      prices.length ? `Rs.${Math.round(prices.reduce((a,b) => a+b,0)/prices.length)}` : '—';
+  }
+
+  // ── IMAGE PREVIEW ──
+  function previewImg(url) {
+    const box = document.getElementById('imgPreview');
+    box.innerHTML = url
+      ? `<img src="${url}" style="width:100%;height:100%;object-fit:cover;" onerror="this.parentElement.innerHTML='<div class=no-img>Invalid URL</div>'"/>`
+      : `<div class="no-img">📷 No image yet</div>`;
+  }
+
+  // ── VALIDATE ──
+  function validate() {
+    let ok = true;
+    document.querySelectorAll('.field-error').forEach(e => e.classList.remove('show'));
+    document.querySelectorAll('input,textarea').forEach(e => e.classList.remove('error'));
+
+    const name  = document.getElementById('foodName').value.trim();
+    const price = document.getElementById('foodPrice').value.trim();
+
+    if (!name)  { markErr('foodName','err-name'); ok = false; }
+    if (!price || isNaN(price) || parseFloat(price) < 0) { markErr('foodPrice','err-price'); ok = false; }
+    return ok;
+  }
+
+  function markErr(inputId, errId) {
+    document.getElementById(inputId).classList.add('error');
+    document.getElementById(errId).classList.add('show');
+  }
+
+  // ── SUBMIT ──
+  async function submitForm() {
+    if (!validate()) return;
+
+    const id     = document.getElementById('editId').value;
+    const isEdit = id !== '';
+    const btn    = document.getElementById('submitBtn');
+    const label  = document.getElementById('submitLabel');
+
+    const body = {
+      name:        document.getElementById('foodName').value.trim(),
+      category:    document.getElementById('foodCategory').value.trim(),
+      price:       parseFloat(document.getElementById('foodPrice').value),
+      description: document.getElementById('foodDesc').value.trim(),
+      image:       document.getElementById('foodImage').value.trim() || null,
+    };
+
+    btn.disabled = true;
+    label.textContent = isEdit ? 'Updating…' : 'Adding…';
+
+    try {
+      const res = await fetch(isEdit ? `${API}/${id}` : API, {
+        method:  isEdit ? 'PUT' : 'POST',
+        headers: { 'Content-Type': 'application/json', 'Accept': 'application/json' },
+        body:    JSON.stringify(body),
+      });
+
+      if (!res.ok) {
+        const d = await res.json().catch(() => ({}));
+        throw new Error(d.message || `Error ${res.status}`);
+      }
+
+      toast(isEdit ? `"${body.name}" updated!` : `"${body.name}" added to menu! 🍗`, 'success');
+      resetForm();
+      await loadFoods();
+
+    } catch (err) {
+      toast(err.message || 'Something went wrong.', 'error');
+    } finally {
+      btn.disabled = false;
+      setMode('add');
+    }
+  }
+
+  // ── EDIT ──
+  function editFood(id) {
+    const f = foods.find(x => x.id === id);
+    if (!f) { toast('Item not found.', 'error'); return; }
+
+    document.getElementById('editId').value       = f.id;
+    document.getElementById('foodName').value     = f.name || '';
+    document.getElementById('foodCategory').value = f.category || '';
+    document.getElementById('foodPrice').value    = f.price ?? '';
+    document.getElementById('foodDesc').value     = f.description || '';
+    document.getElementById('foodImage').value    = f.image || '';
+    previewImg(f.image || '');
+    setMode('edit');
+
+    document.querySelector('.form-panel').scrollIntoView({ behavior: 'smooth', block: 'start' });
+  }
+
+  // ── MODE ──
+  function setMode(mode) {
+    const badge  = document.getElementById('modeBadge');
+    const label  = document.getElementById('submitLabel');
+    const cancel = document.getElementById('cancelBtn');
+
+    if (mode === 'edit') {
+      badge.textContent = '✏ EDITING';
+      badge.className = 'mode-tag edit';
+      label.textContent = '✓ Update Item';
+      cancel.style.display = 'flex';
+    } else {
+      badge.textContent = '+ NEW ITEM';
+      badge.className = 'mode-tag add';
+      label.textContent = '+ Add to Menu';
+      cancel.style.display = 'none';
+    }
+  }
+
+  // ── RESET ──
+  function resetForm() {
+    ['editId','foodName','foodCategory','foodPrice','foodDesc','foodImage']
+      .forEach(id => document.getElementById(id).value = '');
+    previewImg('');
+    document.querySelectorAll('.field-error').forEach(e => e.classList.remove('show'));
+    document.querySelectorAll('input,textarea').forEach(e => e.classList.remove('error'));
+    setMode('add');
+  }
+
+  // ── DELETE DIALOG ──
+  function openDialog(id, name) {
+    document.getElementById('delName').textContent = name;
+    document.getElementById('delOverlay').classList.add('open');
+    document.getElementById('confirmDel').onclick = () => deleteFood(id, name);
+  }
+
+  function closeDialog() {
+    document.getElementById('delOverlay').classList.remove('open');
+  }
+
+  async function deleteFood(id, name) {
+    closeDialog();
+    try {
+      const res = await fetch(`${API}/${id}`, {
+        method: 'DELETE',
+        headers: { 'Accept': 'application/json' }
+      });
+      if (!res.ok) throw new Error(`Error ${res.status}`);
+
+      toast(`"${name}" removed from menu.`, 'success');
+      if (document.getElementById('editId').value == id) resetForm();
+      await loadFoods();
+    } catch (err) {
+      toast(err.message || 'Delete failed.', 'error');
+    }
+  }
+
+  // ── TOAST ──
+  function toast(msg, type = 'info') {
+    const icons = { success: '✅', error: '❌', info: '🔔' };
+    const wrap  = document.getElementById('toastWrap');
+    const el    = document.createElement('div');
+    el.className = `toast ${type}`;
+    el.innerHTML = `<span class="toast-icon">${icons[type]}</span><span>${msg}</span>`;
+    wrap.appendChild(el);
+    setTimeout(() => {
+      el.style.animation = 'toastOut 0.25s ease forwards';
+      setTimeout(() => el.remove(), 260);
+    }, 3500);
+  }
+
+  // ── ESC HTML ──
+  function esc(s) {
+    if (!s) return '';
+    return s.replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;')
+            .replace(/"/g,'&quot;').replace(/'/g,'&#039;');
+  }
+</script>
+</body>
+</html>
